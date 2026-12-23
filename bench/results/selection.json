@@ -1,0 +1,80 @@
+{
+  "candidate": "consensus",
+  "decision": "hold",
+  "dev": {
+    "C": {
+      "agreement": 27,
+      "attempts": 36,
+      "calls": 144,
+      "elapsed_ms": 10512.92,
+      "false_accept": 3,
+      "missing": 0,
+      "overruled_agreement": 6,
+      "wrong": 19
+    },
+    "consensus": {
+      "agreement": 27,
+      "attempts": 36,
+      "calls": 117,
+      "elapsed_ms": 8719.54,
+      "false_accept": 3,
+      "missing": 0,
+      "overruled_agreement": 0,
+      "wrong": 17
+    },
+    "tiebreak": {
+      "agreement": 27,
+      "attempts": 36,
+      "calls": 117,
+      "elapsed_ms": 8853.12,
+      "false_accept": 4,
+      "missing": 0,
+      "overruled_agreement": 0,
+      "wrong": 17
+    }
+  },
+  "execution": "C",
+  "inputs": {
+    "dev.jsonl": "6ded17444157bd018edd0639d5f89a177fb7dd76cec9c6dfc665c78b7a95c204",
+    "qwen-dev.jsonl": "ae0fe217e7600431d9a5462f949ddd931cdd3a1e797b056b032975e5374a25cb",
+    "qwen-validation.jsonl": "78153b206c5e8179a70a9f985df40689b9f3498d7e34b2bbdd15f483e10c3b3d",
+    "validation.jsonl": "046f79b486790878ea2765ce619267248df546fbe358761cadbd94aa20445471"
+  },
+  "policy_sha256": "a4fd6d1899f9b9421c34d775780592afa4fabe3273e3608c85d7f6bc36345627",
+  "proposals": [
+    "consensus",
+    "tiebreak"
+  ],
+  "validation": {
+    "C": {
+      "agreement": 25,
+      "attempts": 36,
+      "calls": 144,
+      "elapsed_ms": 9354.69,
+      "false_accept": 0,
+      "missing": 0,
+      "overruled_agreement": 9,
+      "wrong": 18
+    },
+    "consensus": {
+      "agreement": 25,
+      "attempts": 36,
+      "calls": 119,
+      "elapsed_ms": 7602.21,
+      "false_accept": 5,
+      "missing": 0,
+      "overruled_agreement": 0,
+      "wrong": 19
+    },
+    "tiebreak": {
+      "agreement": 25,
+      "attempts": 36,
+      "calls": 119,
+      "elapsed_ms": 7491.28,
+      "false_accept": 6,
+      "missing": 0,
+      "overruled_agreement": 0,
+      "wrong": 19
+    }
+  }
+}
