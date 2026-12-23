@@ -39,3 +39,8 @@ jobs:
           python -m ari list runs/series
       - name: Verify offline study replay
         run: python -m demo.prepare --check
+      - name: Recompute the recorded experiments
+        run: |
+          python -X utf8 bench/tasks/audit_bank.py
+          python -X utf8 -m bench.analysis
+          python -X utf8 -m bench.plot --check
