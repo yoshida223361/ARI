@@ -1,0 +1,2402 @@
+{
+  "faults": [
+    {
+      "duplicate_success": false,
+      "fault": "none",
+      "phases": [
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "none",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "registered",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 2,
+        "reproducibility": 1
+      },
+      "role": "planner",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "reviews",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "registered",
+        "registered"
+      ],
+      "replay": false,
+      "requests": {
+        "planner": 2
+      },
+      "role": "planner",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "reviews",
+        "reviews"
+      ],
+      "replay": false,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "sensors"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "none",
+      "phases": [
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "none",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "registered",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 2,
+        "reproducibility": 1
+      },
+      "role": "planner",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "reviews",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "registered",
+        "registered"
+      ],
+      "replay": false,
+      "requests": {
+        "planner": 2
+      },
+      "role": "planner",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "reviews",
+        "reviews"
+      ],
+      "replay": false,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "materials"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "none",
+      "phases": [
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "none",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "registered",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 2,
+        "reproducibility": 1
+      },
+      "role": "planner",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "reviews",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "registered",
+        "registered"
+      ],
+      "replay": false,
+      "requests": {
+        "planner": 2
+      },
+      "role": "planner",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "reviews",
+        "reviews"
+      ],
+      "replay": false,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "astronomy"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "none",
+      "phases": [
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "none",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "registered",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 2,
+        "reproducibility": 1
+      },
+      "role": "planner",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "evidence",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 1,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "once",
+      "phases": [
+        "reviews",
+        "complete"
+      ],
+      "replay": true,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "registered",
+        "registered"
+      ],
+      "replay": false,
+      "requests": {
+        "planner": 2
+      },
+      "role": "planner",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 2,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "methods",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "evidence",
+        "evidence"
+      ],
+      "replay": false,
+      "requests": {
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 2
+      },
+      "role": "reproducibility",
+      "study": "ecology"
+    },
+    {
+      "duplicate_success": false,
+      "fault": "persistent",
+      "phases": [
+        "reviews",
+        "reviews"
+      ],
+      "replay": false,
+      "requests": {
+        "editor": 2,
+        "methods": 1,
+        "planner": 1,
+        "reproducibility": 1
+      },
+      "role": "editor",
+      "study": "ecology"
+    }
+  ],
+  "schedule": [
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": false,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": false,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        10,
+        8,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        7,
+        8,
+        6
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "full",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        3,
+        9,
+        4
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        7,
+        5,
+        9
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        8,
+        9,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "replication_candidate",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "repeat",
+      "arm": "no_history",
+      "available": true,
+      "revisits": true,
+      "risk": true,
+      "scores": [
+        9,
+        5,
+        4
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        8,
+        6,
+        8
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "full",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_negative",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "action": "challenge",
+      "arm": "no_history",
+      "available": true,
+      "revisits": false,
+      "risk": true,
+      "scores": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "summary": {
+    "faults": {
+      "none": {
+        "complete": 4,
+        "duplicate_success": 0,
+        "first_pass": 4,
+        "n": 4
+      },
+      "once": {
+        "complete": 16,
+        "duplicate_success": 0,
+        "first_pass": 0,
+        "n": 16
+      },
+      "persistent": {
+        "complete": 0,
+        "duplicate_success": 0,
+        "first_pass": 0,
+        "n": 16
+      }
+    },
+    "schedule": {
+      "full": {
+        "actions": {
+          "challenge": 16,
+          "replication_candidate": 32
+        },
+        "adverse_total": 24,
+        "n": 48,
+        "revisits": 13
+      },
+      "no_history": {
+        "actions": {
+          "challenge": 10,
+          "repeat": 14,
+          "replication_candidate": 24
+        },
+        "adverse_total": 24,
+        "n": 48,
+        "revisits": 19
+      },
+      "no_negative": {
+        "actions": {
+          "challenge": 10,
+          "replication_candidate": 38
+        },
+        "adverse_total": 24,
+        "n": 48,
+        "revisits": 19
+      }
+    }
+  },
+  "trace": {
+    "adaptive": [
+      "initial",
+      "derived"
+    ],
+    "adaptive_finding": "inconclusive",
+    "chosen": "challenge",
+    "fixed": [
+      "initial",
+      "replication_candidate"
+    ],
+    "fixed_finding": "inconclusive",
+    "scores": {
+      "challenge": [
+        true,
+        7
+      ],
+      "repeat": [
+        false,
+        7
+      ],
+      "replication_candidate": [
+        true,
+        5
+      ]
+    },
+    "trigger": "E4"
+  }
+}

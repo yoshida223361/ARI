@@ -1,10 +1,11 @@
 """Command-line interface for the research pipeline and its offline audits."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from . import __version__, archive, engine
+from . import __version__, archive, engine, lab
 
 
 def parser() -> argparse.ArgumentParser:
@@ -65,6 +66,32 @@ def parser() -> argparse.ArgumentParser:
     library.add_argument(
         "--search", default="", help="match the title, question or interpretation"
     )
+    history = commands.add_parser(
+        "history", help="trace verified parent and child studies"
+    )
+    history.add_argument(
+        "paths", nargs="+", type=Path, help="run folders in chronological order"
+    )
+    lab_cli = commands.add_parser(
+        "explore", help="bounded adaptive study on synthetic paired inputs"
+    )
+    lab_cli.add_argument("study", type=Path)
+    lab_cli.add_argument("inputs", type=Path, nargs="+")
+    lab_cli.add_argument("-o", "--out", type=Path, required=True)
+    lab_cli.add_argument("--rounds", default=3, type=int)
+    lab_cli.add_argument(
+        "--seconds", default=60, type=int, help="soft limit between rounds"
+    )
+    lab_cli.add_argument(
+        "--max-calls",
+        default=0,
+        type=int,
+        help="reserve four calls per unfinished live round",
+    )
+    lab_cli.add_argument("--max-rows", default=2000, type=int)
+    lab_cli.add_argument("--max-cells", default=16, type=int)
+    lab_cli.add_argument("--team", type=Path)
+    lab_cli.add_argument("--allow-models", action="store_true")
     return cli
 
 
@@ -95,6 +122,13 @@ def _library(directory: Path, search: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "history":
+            print(
+                json.dumps(
+                    lab.history([engine.verify(path) for path in args.paths]), indent=2
+                )
+            )
+            return 0
         if args.command == "list":
             _library(args.directory, args.search)
             return 0
@@ -118,6 +152,21 @@ def main(argv: list[str] | None = None) -> int:
                 if team is not None
                 else "Scripted demo - zero model calls"
             )
+            if args.command == "explore":
+                result = lab.explore(
+                    archive.load(args.study),
+                    args.inputs,
+                    args.out,
+                    team=team,
+                    rounds=args.rounds,
+                    seconds=args.seconds,
+                    max_calls=args.max_calls,
+                    max_rows=args.max_rows,
+                    max_cells=args.max_cells,
+                    allow_models=args.allow_models,
+                )
+                print(json.dumps(result, indent=2))
+                return 2 if result["stop"] == "invalid" else 0
             if args.command == "series":
                 records = engine.series(
                     archive.load(args.study),
