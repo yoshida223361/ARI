@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from . import providers
+from . import claims, providers
 from .evidence import validate_design
 
 REVIEWERS = ("methods", "reproducibility")
@@ -211,6 +211,8 @@ def validate_answer(role: str, packet: dict, answer: dict) -> None:
         raise ValueError("Expected distinct citations from the evidence packet")
     if role == "editor" and set(refs) != ids:
         raise ValueError("Editor must cite every planned comparison or source")
+    if role == "editor":
+        claims.check_prose(packet["evidence"], answer["summary"])
 
 
 def _scripted(role: str, packet: dict) -> dict:
@@ -260,14 +262,11 @@ def _scripted(role: str, packet: dict) -> dict:
             )
         return dict(decision="limited", critique=critique, citations=ids)
     if kind != "synthesis":
-        worst = min(cells, key=lambda c: c["estimate"])
-        best = max(cells, key=lambda c: c["estimate"])
         summary = (
-            f"Overall finding: {evidence['finding']}. "
-            f"The smallest gain was against {worst['baseline']} in {worst['stratum']} ({worst['id']})."
+            "Check how the pairs were selected before generalizing to other samples."
+            if paired
+            else "Inspect the original analysis before interpreting the supplied intervals."
         )
-        if best != worst:
-            summary += f" The largest was against {best['baseline']} in {best['stratum']} ({best['id']})."
         return dict(
             summary=summary,
             limitation="These comparisons describe only the supplied pairs."

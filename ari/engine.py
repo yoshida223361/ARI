@@ -3,7 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, archive, evidence, protocol, report
+from . import __version__, archive, claims, evidence, protocol, report
 from .protocol import DECISIONS, REVIEWERS, THEORY, digest, encode
 
 STAGES = ("plan", "evidence", "reviews", "complete")
@@ -11,7 +11,15 @@ STAGES = ("plan", "evidence", "reviews", "complete")
 
 def _revision() -> str:
     """Bind in-progress runs to the implementation, independent of checkout paths."""
-    modules = ("archive", "engine", "evidence", "protocol", "providers", "report")
+    modules = (
+        "archive",
+        "claims",
+        "engine",
+        "evidence",
+        "protocol",
+        "providers",
+        "report",
+    )
     return digest(
         encode(
             {
@@ -103,8 +111,14 @@ def _pipeline(
     if readonly and data is not None and encode(receipt) != encode(compute()):
         raise ValueError("Replay differs from the saved evidence")
     packet["evidence"] = receipt
+    # Derived statements are local output, independent of model prompts and answers.
+    checked = {
+        "claims": claims.build(study, receipt),
+        "conclusion": claims.conclusion(study, receipt),
+        "theory_source": "planner" if THEORY.intersection(proposal) else "study",
+    }
     if until == "evidence":
-        return {"id": run_id, **packet}
+        return {"id": run_id, **packet, **checked}
 
     # Identical packet, independent requests. No mutable conversation or peer replies.
     # Validate any already-saved review before dispatching a missing peer.
@@ -126,7 +140,7 @@ def _pipeline(
     decision = max((r["decision"] for r in reviews.values()), key=DECISIONS.index)
     reviewed = {**packet, "reviews": reviews, "decision": decision}
     if until == "reviews":
-        return {"id": run_id, **reviewed}
+        return {"id": run_id, **reviewed, **checked}
 
     synthesis = role("editor", reviewed)
     record = {
@@ -134,6 +148,8 @@ def _pipeline(
         "data_sha256": registration["data_sha256"],
         "routes": registration["routes"],
         **reviewed,
+        **checked,
+        "narrative_status": "unverified",
         "synthesis": synthesis,
         "references": _index(receipt["cells"], reviews, synthesis),
     }

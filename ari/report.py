@@ -3,6 +3,8 @@
 import math
 from html import escape
 
+from . import claims
+
 _ROLES = {
     "planner": "Planner",
     "methods": "Methods",
@@ -168,6 +170,21 @@ def _routes(routes):
     return "".join(rows)
 
 
+def _checked(record: dict) -> str:
+    """Only the local, reproducible statements can occupy the conclusion panel."""
+    if "claims" not in record and "conclusion" not in record:
+        return "<p>This record has no checked claim set.</p>"
+    study, evidence = record["study"], record["evidence"]
+    claims.validate(study, evidence, record.get("claims", []))
+    result = claims.conclusion(study, evidence)
+    if result != record.get("conclusion"):
+        raise ValueError("Conclusion differs from the checked claims")
+    return f"""
+      <p class="lead">{escape(result)}</p>
+      <small>ARI checked each statement against its recorded evidence.
+        The original observations and causal interpretations still require human review.</small>"""
+
+
 def render(record: dict) -> str:
     """Build a single HTML document with fragment links and no network dependencies."""
     study, evidence = record["study"], record["evidence"]
@@ -197,6 +214,12 @@ def render(record: dict) -> str:
           <p class="notice red"><strong>Follow-up blocked.</strong>
             This study received an invalid review decision and cannot serve as a parent study.</p>"""
     title = escape(study["title"])
+    author = {
+        "planner": "The planner proposed the hypothesis, rival and falsifier.",
+        "study": "The study file supplied the hypothesis, rival and falsifier.",
+    }.get(
+        record.get("theory_source", ""), "The source of the hypothesis is unspecified."
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -241,22 +264,29 @@ def render(record: dict) -> str:
     </section>
     <section id="plan">
       <h2><span>02</span>Study plan</h2>
+      <small>{author} Planner text is unverified.</small>
       <dl class="protocol">{_protocol(study, record["plan"])}</dl>
     </section>
     <section id="reviews">
       <h2><span>03</span>Review notes</h2>
+      <small>Unverified commentary. The reviewers can share biases.</small>
       <div class="reviews">{_reviews(record, anchors)}</div>
-      <small>Separate reviews may share model biases. A review decision does not establish replication.</small>
+      <small>A review decision does not establish replication.</small>
     </section>
     <section class="interpretation">
-      <h2><span>04</span>Interpretation</h2>
-      <p class="lead">{escape(synthesis["summary"])}</p>
-      <p><strong>Limitation</strong> {escape(synthesis["limitation"])}</p>
-      {_citations(synthesis, anchors)}
+      <h2><span>04</span>Evidence summary</h2>
+      {_checked(record)}
+      <details>
+        <summary>Unverified editorial interpretation</summary>
+        <p>{escape(synthesis["summary"])}</p>
+        <p><strong>Limitation</strong> {escape(synthesis["limitation"])}</p>
+        {_citations(synthesis, anchors)}
+      </details>
     </section>
     <section id="next">
       <h2><span>05</span>Next question</h2>
       {blocked}
+      <small>Unverified proposal for follow-up.</small>
       <p class="lead">{escape(synthesis["next_question"])}</p>
       {_lineage(record["parent"])}
     </section>
@@ -371,6 +401,10 @@ dd {margin-top:.3rem}
 .reviews .references {margin-top:auto}
 .lead {max-width:68ch;font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.42}
 .interpretation p,.interpretation .references {margin-top:1rem}
+.interpretation small {margin-top:.8rem}
+details {margin-top:1rem;border:1px solid var(--line);background:white;padding:1rem;border-radius:8px}
+summary {cursor:pointer;font-weight:600}
+summary:focus-visible {outline:3px solid #d77b31;outline-offset:4px}
 footer h2 {font-size:1.5rem;margin:0}
 .routes {grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:960px) {
