@@ -296,10 +296,40 @@ function moreLink(href) {
     ? `<a class="text-link" href="${esc(href)}">詳しい記録（Markdown） →</a>` : "";
 }
 
+function modelComparison(models) {
+  const {total, rows} = models;
+  const score = correct => `<td><b>${(100 * correct / total).toFixed(1)}%</b>
+    <small>${esc(correct)} / ${esc(total)}</small></td>`;
+  return `<article class="panel model-comparison">
+    <div>
+      <h3>${esc(models.title)}</h3>
+      <p class="caption">${esc(models.description)}</p>
+    </div>
+    <div class="model-scores">
+      <table>
+        <caption class="sr">実モデルの最終評価　正答率と正答数</caption>
+        <thead><tr><th scope="col">モデル</th><th scope="col">A 単独</th>
+          <th scope="col">C 4役</th><th scope="col">差<span>（C−A）</span></th></tr></thead>
+        <tbody>${rows.map(row => `<tr>
+          <th scope="row">${esc(row.label)}<small>${esc(row.size)}</small></th>
+          ${score(row.A)}${score(row.C)}
+          <td><b>${(100 * (row.C - row.A) / total).toFixed(1).replace("-", "−")}</b>
+            <small>ポイント</small></td>
+        </tr>`).join("")}</tbody>
+      </table>
+      <p class="footnote">${esc(models.sample)}</p>
+    </div>
+    <div>
+      <p><strong>${esc(models.finding)}</strong></p>
+      <p class="footnote">${esc(models.note)}</p>${moreLink(models.href)}
+    </div>
+  </article>`;
+}
+
 function experimentResults() {
-  const {benchmark, improvement} = window.ARI_RESULTS ?? {};
+  const {models, benchmark, improvement} = window.ARI_RESULTS ?? {};
   const empty = '<p class="caption">この再生ファイルには測定結果が収録されていません。</p>';
-  $("benchmark").innerHTML = "<h2>比較実験</h2>" + (benchmark ? `
+  $("benchmark").innerHTML = "<h2>比較実験</h2>" + (models ? modelComparison(models) : "") + (benchmark ? `
     <article class="panel">
       <h3>${esc(benchmark.title)}</h3>
       <p class="caption">${esc(benchmark.unit)}　/　件数と分母</p>

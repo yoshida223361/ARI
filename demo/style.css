@@ -178,6 +178,17 @@ pre {font: .85rem/1.65 var(--mono); background: #f2f5f5; border: 1px solid var(-
 .verdict details {margin-top: .8rem; border-color: #bed7cd}
 .provenance {margin-top: .4rem}
 .provenance dd {font: .86rem/1.5 var(--mono)}
+.model-comparison {display: grid; grid-template-columns: 1fr 1.25fr; gap: .6rem 2.5rem; margin-bottom: 1rem}
+.model-scores {grid-column: 2; grid-row: 1 / 3; align-self: center}
+.model-scores table {max-width: none}
+.model-scores thead {background: #f1f6f5; color: var(--muted)}
+.model-scores th:first-child {text-align: left}
+.model-scores th span {display: inline-block}
+.model-scores td {font: 1.04rem/1.6 var(--mono)}
+.model-scores td:last-child b {color: var(--rust)}
+.model-scores td:last-child small {font-family: inherit; font-size: .75rem}
+.model-scores td, .model-scores th {padding: .6rem}
+.model-comparison .footnote {margin-top: .45rem}
 .score-list {list-style: none; padding: 0; margin: .8rem 0}
 .score-list li {display: grid; grid-template-columns: minmax(10rem,1fr) 2fr 4.5rem 6rem; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding: .75rem 0}
 .meter {height: .75rem; border-radius: .2rem; background: #dae4e4}
@@ -197,6 +208,8 @@ footer {padding: 1.3rem 0 2.2rem; border-top: 1px solid #c0d2d0}
 }
 @media (max-width: 876px) {
   .workspace, .workflow {grid-template-columns: 1fr}
+  .model-comparison {grid-template-columns: 1fr; gap: .9rem}
+  .model-scores {grid-column: auto; grid-row: auto}
   .toolbar {gap: .72rem}
   .trace-flow {gap: .6rem}
   .trace-flow b {font-size: .94rem}
@@ -234,6 +247,11 @@ footer {padding: 1.3rem 0 2.2rem; border-top: 1px solid #c0d2d0}
   .trace-flow span {display: none}
   .section {margin: 1.4rem 0}
   .workflow p,.workflow dl,.verdict p {font-size: .9rem}
+  .model-comparison {font-size: .9rem}
+  .model-scores th, .model-scores td {padding: .5rem .2rem}
+  .model-scores th {font-size: .8rem}
+  .model-scores td {font-size: .92rem}
+  .model-scores small {font-size: .71rem}
   .score-list li {grid-template-columns: minmax(0,1fr) auto auto; gap: .4rem .65rem; font-size: .85rem}
   .meter {grid-row: 2; grid-column: 1/-1}
   .score-list small {font-size: .73rem}
@@ -241,6 +259,8 @@ footer {padding: 1.3rem 0 2.2rem; border-top: 1px solid #c0d2d0}
   footer {flex-wrap: wrap}
 }
 @media (max-width: 380px) {
+  .model-scores th span {display: block; font-size: .68rem}
+  .model-scores small {word-spacing: -.2em}
   .effect {grid-template-columns: 1fr auto}
   .effect .number {grid-row: 3; grid-column: 1/-1; text-align: center}
   .number small {display: inline; margin-left: .65rem}

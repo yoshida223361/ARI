@@ -7,6 +7,50 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "bench/results"
 
 
+def model_comparison(final):
+    """Keep the description of the paired, fully answered test tied to its data."""
+    reference = final["qwen"]["A"]
+    total = reference["total"]
+    seeds = reference["per_seed"].keys()
+    if not seeds or total <= 0 or total % len(seeds):
+        raise ValueError("Expected an equal number of questions per seed")
+
+    rows = []
+    for key, label, size in (("qwen", "Qwen2.5", "1.5B"), ("smol", "SmolLM2", "1.7B")):
+        single, team = final[key]["A"], final[key]["C"]
+        for result, calls in ((single, 1), (team, 4)):
+            if not (
+                result["total"] == result["answered"] == total
+                and result["per_seed"].keys() == seeds
+                and result["calls"] == calls * total
+                and 0 <= result["correct"] <= total
+            ):
+                raise ValueError(f"Check the held-out conditions for {key}")
+        if team["correct"] >= single["correct"]:
+            raise ValueError("Review the interpretation of the held-out comparison")
+        rows.append(
+            dict(label=label, size=size, A=single["correct"], C=team["correct"])
+        )
+
+    return dict(
+        title="役割を4つに分けると正答率は上がるか",
+        description=(
+            "実モデルに英語の証拠と主張を示し、証拠が主張を支持するかを尋ねました。"
+            "最終回答は Yes / No の二択に制限しました。"
+            "Aは単独で判定し、Cでは同じモデルが4役を担いました。"
+        ),
+        sample=(
+            f"開発・検証用と分けた合成{total // len(seeds)}問 × {len(seeds)}シード。"
+            f"各条件で全{total}試行に回答しました。"
+        ),
+        total=total,
+        rows=rows,
+        finding="両モデルともCの正答率がAを下回り、4役の優位性は確認できませんでした。",
+        note="この試験では研究全体の質は評価していません。",
+        href="../docs/benchmark-methodology.md",
+    )
+
+
 def javascript():
     def read(name):
         return json.loads((RESULTS / name).read_text(encoding="utf8"))
@@ -45,6 +89,7 @@ def javascript():
         )
     )
     payload = dict(
+        models=model_comparison(read("summary.json")["final"]),
         benchmark=dict(
             title="仕込んだ誤りを何件見つけたか",
             unit="検出率（12種類の人工的な誤り）",

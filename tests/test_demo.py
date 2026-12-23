@@ -61,6 +61,24 @@ class ReplayTests(unittest.TestCase):
             )
             claims.validate(record["study"], record["evidence"], record["claims"])
 
+    def test_held_out_scores_match_fully_answered_final_conditions(self):
+        from demo import metrics
+
+        saved = (DEMO / "results.js").read_bytes()
+        models = json.loads(
+            saved.removeprefix(b"window.ARI_RESULTS = ").removesuffix(b";\n")
+        )["models"]
+        summary = json.loads((metrics.RESULTS / "summary.json").read_bytes())
+        final = summary["final"]
+        for row, key in zip(models["rows"], ("qwen", "smol"), strict=True):
+            for arm in ("A", "C"):
+                self.assertEqual(row[arm], final[key][arm]["correct"])
+                self.assertEqual(models["total"], final[key][arm]["answered"])
+
+        final["smol"]["C"]["answered"] -= 1
+        with self.assertRaisesRegex(ValueError, "held-out conditions"):
+            metrics.model_comparison(final)
+
     def test_offline_assets_and_case_selector(self):
         page = Page()
         self.assertCountEqual(page.studies, self.records)
