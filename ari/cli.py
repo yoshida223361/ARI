@@ -92,6 +92,11 @@ def parser() -> argparse.ArgumentParser:
     lab_cli.add_argument("--max-cells", default=16, type=int)
     lab_cli.add_argument("--team", type=Path)
     lab_cli.add_argument("--allow-models", action="store_true")
+    replay = commands.add_parser(
+        "verify-loop", help="replay adaptive choices and check original CSV files"
+    )
+    replay.add_argument("out", type=Path)
+    replay.add_argument("inputs", nargs="+", type=Path)
     return cli
 
 
@@ -122,6 +127,11 @@ def _library(directory: Path, search: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "verify-loop":
+            print(
+                f"Verified {len(lab.verify_loop(args.out, args.inputs))} adaptive round(s)"
+            )
+            return 0
         if args.command == "history":
             print(
                 json.dumps(

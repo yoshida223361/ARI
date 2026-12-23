@@ -61,18 +61,22 @@ def scheduling():
             ),
         ]
         for arm in ("full", "no_negative", "no_history"):
-            selected = lab.rank(
+            ranking = lab.rank(
                 choices,
                 {("d1", "s1")},
                 {"d1"} if risk else set(),
                 memory=arm != "no_history",
                 inherit_negative=arm != "no_negative",
-            )[0]
+            )
+            selected = ranking[0]
             yield {
                 "arm": arm,
                 "risk": risk,
                 "available": available,
                 "scores": list(weights),
+                "eligible": sum(x["eligible"] for x in ranking),
+                "blocked": sum(x["duplicate"] for x in ranking),
+                "dead_end": not selected["eligible"],
                 "action": selected["name"],
                 "revisits": risk and selected["design"] == "d1",
             }
@@ -124,6 +128,9 @@ def summarize(scheduled, failures):
         cases = [x for x in scheduled if x["arm"] == arm]
         groups[arm] = {
             "n": len(cases),
+            "eligible": sum(x["eligible"] for x in cases),
+            "blocked": sum(x["blocked"] for x in cases),
+            "dead_ends": sum(x["dead_end"] for x in cases),
             "adverse_total": sum(x["risk"] for x in cases),
             "revisits": sum(x["revisits"] for x in cases),
             "actions": dict(Counter(x["action"] for x in cases)),

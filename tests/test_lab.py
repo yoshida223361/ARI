@@ -20,6 +20,9 @@ class LabTests(unittest.TestCase):
         full = lab.explore(self.study, self.inputs, self.root)
         self.assertEqual(full["rounds"][0], one["rounds"][0])
         self.assertEqual(full["rounds"][1]["relation"], "derived")
+        self.assertEqual(lab.verify_loop(self.root, self.inputs), full["rounds"])
+        with self.assertRaises(ValueError):
+            lab.verify_loop(self.root, self.inputs[::-1])
         self.assertEqual(full, lab.explore(self.study, self.inputs, self.root))
         decision = self.root / "round-002-plan" / "registration.json"
         record = archive.load(decision)
@@ -27,6 +30,8 @@ class LabTests(unittest.TestCase):
         self.assertEqual(record["chosen"], "challenge")
         record["chosen"] = "repeat"
         decision.write_text(json.dumps(record), encoding="utf8")
+        with self.assertRaises(ValueError):
+            lab.verify_loop(self.root, self.inputs)
         with self.assertRaisesRegex(ValueError, "differs"):
             lab.explore(self.study, self.inputs, self.root)
 

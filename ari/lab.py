@@ -278,3 +278,65 @@ def explore(
         "rounds": history(records),
         "reserved_calls": max_calls - remaining,
     }
+
+
+def verify_loop(root: Path, inputs: list[Path]) -> list[dict]:
+    """Replay candidate selection and recover each projected input from the originals."""
+    schedule = archive.load(root / "schedule" / "registration.json")
+    original = schedule["study"]
+    if (
+        schedule["revision"] != engine._revision()
+        or schedule["scheduler"]
+        != digest(Path(__file__).read_text(encoding="utf8").encode())
+        or schedule["sources"] != [digest(p.read_bytes()) for p in inputs]
+    ):
+        raise ValueError("Different scheduler, implementation or ordered input")
+    records = []
+    seen = set()
+    adverse = set()
+    for i, path in enumerate(inputs):
+        folder = root / f"round-{i + 1:03d}"
+        meta = root / f"round-{i + 1:03d}-plan"
+        if not folder.exists() and not meta.exists():
+            if any(
+                (root / f"round-{j + 1:03d}").exists()
+                for j in range(i + 1, len(inputs))
+            ):
+                raise ValueError("Missing earlier round")
+            break
+        source = schedule["sources"][i]
+        if not i:
+            plan = original
+            decision = {"source": source, "chosen": "initial", "study": plan}
+            parent = None
+        else:
+            decision = propose(
+                records[-1], schedule["sources"][i - 1], source, seen, adverse
+            )
+            choice = decision["options"][0]
+            if not choice["eligible"] or choice["source"] != source:
+                raise ValueError("Ineligible choice")
+            plan = choice["study"]
+            decision.update(source=source, chosen=choice["name"])
+            parent = records[-1]["seal"]
+        archive.store(
+            meta / "registration.json", archive.pretty(decision), readonly=True
+        )
+        data = path.read_bytes()
+        if digest(data) != source:
+            raise ValueError("Input changed during replay")
+        result = engine.verify(folder, _reorder(data, original, plan))
+        registered = archive.load(folder / "registration.json")
+        if (
+            result["study"] != plan
+            or (result["parent"] or {}).get("seal") != parent
+            or registered["team_sha256"] != schedule["team"]
+        ):
+            raise ValueError("Study or lineage mismatch")
+        records.append(result)
+        seen.add((key(plan), source))
+        if any(c["outcome"] == "against" for c in result["evidence"]["cells"]):
+            adverse.add(key(plan))
+    if not records:
+        raise ValueError("No completed studies to verify")
+    return history(records)

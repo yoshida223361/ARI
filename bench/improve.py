@@ -49,7 +49,9 @@ def decide(dev, validation):
     proposal = []
     if base["agreement"] >= 2:
         proposal.append("consensus")
-    if base["attempts"] - base["agreement"] >= 2:
+    # A response failure is not a pair of conflicting votes. If the trace
+    # is incomplete, decline to trigger on disagreement from aggregate counts.
+    if not base["missing"] and base["attempts"] - base["agreement"] >= 2:
         proposal.append("tiebreak")
 
     def usable(table, arm, development):

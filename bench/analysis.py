@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .numeric import summarize
 from .operations import evaluate
-from .runner import rows, sha
+from .runner import rows, sha, trial
 
 HERE = Path(__file__).resolve().parent
 
@@ -21,6 +21,8 @@ def rate(x, n):
 
 def describe(values):
     values = sorted(values)
+    if not values:
+        return None
     return {
         "mean": round(statistics.mean(values), 3),
         "median": round(statistics.median(values), 3),
@@ -41,13 +43,19 @@ def metrics(runs, bank):
     answered = tp + fp + tn + fn
     valid = sum(bank[r["task"]]["valid"] for r in runs)
     calls = [c for r in runs for c in r["calls"]]
+    missing = {
+        key: sum(key not in c for c in calls)
+        for key in ("input_tokens", "output_tokens", "cpu_ms", "rss_mib")
+    }
     totals = {
-        field: round(sum(c[field] for c in calls if field in c), 3)
+        field: None
+        if missing[field] or not calls
+        else round(sum(c[field] for c in calls), 3)
         for field in ("input_tokens", "output_tokens", "cpu_ms")
     }
     per_seed = defaultdict(list)
-    for trial in runs:
-        per_seed[trial["seed"]].append(correct(trial, bank))
+    for row in runs:
+        per_seed[row["seed"]].append(correct(row, bank))
     return {
         "total": total,
         "correct": ok,
@@ -57,6 +65,7 @@ def metrics(runs, bank):
         "coverage": rate(answered, total),
         "completion": rate(answered, total),
         "failure_count": total - answered,
+        "explicit_refusal_rate": None,
         "reject_claim_rate": rate(tp + fp, total),
         "wrong_verdict_rate": rate(fp + fn, total),
         "false_accept": fn,
@@ -73,9 +82,8 @@ def metrics(runs, bank):
         "f1": rate(2 * tp, tp + fp + total - valid),
         "per_seed": {str(k): rate(sum(v), len(v)) for k, v in per_seed.items()},
         "elapsed_ms": describe([r["ms"] for r in runs]),
-        "rss_mib": describe([c["rss_mib"] for c in calls if "rss_mib" in c])
-        if answered
-        else None,
+        "rss_mib": describe([c["rss_mib"] for c in calls if "rss_mib" in c]),
+        "missing_metrics": missing,
         "calls": len(calls),
         "token_meter_missing": sum("input_tokens" not in c for c in calls),
         **totals,
@@ -153,14 +161,42 @@ def contrast(bank, compared, reference):
     }
 
 
+def check_ballot(task, row):
+    """Replay the recorded decisions through the frozen control flow."""
+
+    class Replay:
+        def __init__(self):
+            self.calls = iter(row["calls"])
+
+        def infer(self, **kwargs):
+            call = next(self.calls, None)
+            if call is None or kwargs["seed"] != call["seed"]:
+                raise RuntimeError("Missing or mis-seeded model event")
+            return {k: v for k, v in call.items() if k not in ("seed", "role")}
+
+    replay = trial(task, row["seed"], row["arm"], Replay())
+    if replay["calls"] != row["calls"] or replay["answer"] != row["answer"]:
+        raise ValueError("Published verdict differs from role traces")
+
+
 def matrix(base, model, split, arms, seeds=(41, 83, 127)):
     tasks = base / "tasks" / (split + ".jsonl")
     raw = base / "raw" / f"{model}-{split}.jsonl"
     config = json.loads(raw.with_suffix(".config.json").read_text(encoding="utf8"))
+    weights = {
+        "qwen": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "smol": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+    }
     if (
         config["data"] != sha(tasks)
         or config["arms"] != list(arms)
         or config["seeds"] != list(seeds)
+        or config["weights"] != weights[model]
+        or config["runner"] != sha(HERE / "runner.py")
+        or config["driver"] != sha(HERE / "model.mjs")
+        or config["policy"] != sha(HERE.parent / "ari/screen.py")
+        or config["temperature"] != 0.4
+        or config["backend"] != "vulkan"
     ):
         raise ValueError("Configuration or task fingerprint mismatch")
     bank = {t["id"]: t for t in rows(tasks)}
@@ -171,6 +207,8 @@ def matrix(base, model, split, arms, seeds=(41, 83, 127)):
         or {(r["task"], r["seed"], r["arm"]) for r in results} != expected
     ):
         raise ValueError(f"Missing or duplicated rows in {raw.name}")
+    for row in results:
+        check_ballot(bank[row["task"]], row)
     grouped = {a: [r for r in results if r["arm"] == a] for a in arms}
     return bank, grouped
 
@@ -249,6 +287,9 @@ def verify_related(base):
     from tempfile import TemporaryDirectory
 
     from .improve import select
+
+    for split in ("dev", "validation"):
+        matrix(base, "qwen", split, ["C", "consensus", "tiebreak"])
 
     with TemporaryDirectory() as d:
         selection = select(base, Path(d) / "selection.json")
