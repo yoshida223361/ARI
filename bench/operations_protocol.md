@@ -1,0 +1,8 @@
+# ARI-B1 · Operational checks
+
+Run the following diagnostic checks without model inference. Preserve the trial-level results. All work is local and synthetic.
+
+- Compare the same lists of feasible actions in 48 scheduling scenarios. Cross the prior study having adverse evidence or none, whether the new design is feasible, and 12 predefined score triples. One action reuses the previous design and file, another reuses the design with new data, the last explores a different design. Use the same scheduler with full memory, without prior adverse outcomes, and without memory. Count exact repeats, returning to a previously challenged design, new designs and feasible new-input repetitions. Earlier opposition is a caution, never proof that a hypothesis is false. The experiment checks a rule in deliberately constructed situations.
+- Run adaptive and fixed two-round sensor studies. Show how each plan was selected and its findings. A changed candidate on post hoc grounds is exploratory. Count completed handoffs, without inferring external replication.
+- Inject a transient or persistent failure at each of four roles, plus no-failure controls. Repeat on the four bundled studies. Record initial and resumed completion, attempt count, whether cached calls were repeated, and compare one explicit retry against no retry. The simulated responses are the offline templates. This is a test of the engine and its recovery path, without live inference or automatic retries.
+- For any live end-to-end comparison, use both baseline and enhanced engines with the same public examples and provider contract, a fixed local model, every failure retained. Summarize completeness and matching evidence separately from human interpretation.
