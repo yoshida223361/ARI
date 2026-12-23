@@ -1,0 +1,5 @@
+# Four-role check
+
+Use the four synthetic examples unchanged. Run the original and enhanced command-line engines in separate checkouts with the same local Qwen2.5-1.5B-Instruct weights, Vulkan backend, JSON Schema decoding and temperature 0.4. Repeat each pair with base seeds 41, 83, 127 plus fixed role offsets 0–3. Counterbalance engine order across study and seed. There are 24 planned attempts. Serialize inference calls on one device. No API key or outbound inference. Record all returned completions, invalid-response failures, role-level timing and replay status. Record only prompt hashes, never the prompts.
+
+Report full runs, offline replays, model calls, byte-equivalent evidence, and whether a deterministic conclusion was produced. Keep every failed attempt, with no response retry. This is a small engineering check. The fixed examples were already used during development and do not constitute a second held-out accuracy test. Checkpoint after each study and stop on service failure, hardware pressure or the one-hour experiment limit.
