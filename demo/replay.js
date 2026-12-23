@@ -292,8 +292,11 @@ function processRecord() {
 }
 
 function moreLink(href) {
-  return typeof href === "string" && /^\.\.\/docs\/[a-zA-Z0-9-]+\.md$/.test(href)
-    ? `<a class="text-link" href="${esc(href)}">詳しい記録（Markdown） →</a>` : "";
+  if (typeof href !== "string" || !/^\.\.\/docs\/[a-zA-Z0-9-]+\.md$/.test(href)) return "";
+  // Pages serves only the five browser assets. The offline copy includes docs/.
+  const local = window.location.protocol === "file:";
+  const url = local ? href : `${$("repository").href}/blob/main/${href.slice(3)}`;
+  return `<a class="text-link" href="${esc(url)}">詳しい記録（${local ? "Markdown" : "GitHub"}） →</a>`;
 }
 
 function modelComparison(models) {

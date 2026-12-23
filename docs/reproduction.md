@@ -4,7 +4,7 @@
 
 ## ブラウザで追う
 
-ダウンロードしたフォルダーで [demo/index.html](../demo/index.html) を開きます。HTMLだけを別の場所に移動すると、同梱の記録やスタイルを読み込めません。GitHub上でHTMLのソースが見える場合はリポジトリを展開してから開いてください。[操作方法](../demo/README.md)
+[公開デモ](https://yoshida223361.github.io/ARI/)はブラウザでそのまま試せます。オフラインで再生するには、リポジトリを展開し、同梱ファイルを移動せずに [demo/index.html](../demo/index.html) を開いてください。[操作方法](../demo/README.md)
 
 ## 標準ライブラリで確かめる
 

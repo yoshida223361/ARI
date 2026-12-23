@@ -1,5 +1,7 @@
 # ARI · Autonomous Research Institute
 
+**[Try the interactive demo →](https://yoshida223361.github.io/ARI/)** · Japanese interface · No download, sign-in or API key required
+
 [日本語](../README.md) · [Offline demo](../demo/README.md) · [Provider setup](providers.md) · [Experiment protocol](../bench/PREREGISTRATION.md) · [Results](benchmark.md)
 
 ARI is a Python toolkit for checking whether a research report agrees with its evidence. An analyst can trace a conclusion to each comparison, inspect dissenting reviews, and run a follow-up with the previous result on record.
@@ -8,11 +10,11 @@ ARI is a Python toolkit for checking whether a research report agrees with its e
 
 **Who did what.** The owner reports leading the original concept, requirements and research organization design. The owner asked for the regression to be reproduced, repeated comparisons on separate tasks and reporting of failures. Generative AI wrote all the code. AI also designed implementation details, wrote the tasks, specified scoring rules, ran the experiments and prepared the documentation. [Attribution](human-ai-collaboration.md)
 
-[![Offline replay of the adverse fourth comparison](replay.png)](../demo/README.md)
+[![Replay of the adverse fourth comparison](replay.png)](https://yoshida223361.github.io/ARI/)
 
-## Try it locally
+## Explore a study
 
-Open `demo/index.html` in the extracted repository. The Japanese demo replays five saved synthetic studies, including a deliberately misleading statement. It uses scripted reviews, requires no account or network connection and does no live inference.
+[Open the demo](https://yoshida223361.github.io/ARI/) or use `demo/index.html` in the extracted repository for offline access. The demo replays five saved synthetic studies, including a deliberately misleading statement. It uses scripted reviews and does no live inference.
 
 To recompute the example, use Python 3.11+ from the repository root. The runtime and offline checks use the standard library.
 
