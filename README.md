@@ -1,74 +1,39 @@
 # ARI · Autonomous Research Institute
 
-**複数のLLMに研究の立案・査読・総括を分担させ、各結論を手元の計算結果までたどれるようにするPython製の研究ツールです。**
+**AIが根拠を全部引用しても、結論が正しいとは限りません。** ARIは、研究の立案と査読を複数の役割に分け、計算結果と報告内容を照合するPython製の研究支援ツールです。複数の条件を比べた分析担当者が、報告前に「全件で改善した」と書けるかを確かめるために使えます。
 
-[English](docs/english.md) · [設計と検証](docs/design.md) · [モデルの接続](docs/providers.md) · [テスト](.github/workflows/ci.yml)
+[English](docs/english.md) · [デモの開き方](demo/README.md) · [比較実験](docs/benchmark.md) · [設計](docs/architecture.md) · [本人とAIの役割](docs/human-ai-collaboration.md)
 
-たとえば、新しいセンサー補正法が未補正の値より正確なら、採用してよいでしょうか。下の合成実験では、単純な定数補正も対照に加えると、バッチBで新手法の誤差が平均 **0.423 °C増加**します。ARIは計算前に比較対象を固定し、全4件を図に残します。要約役が最後の1件を引用から落とすと、レポートの確定を止めます。
+合成データでセンサーの補正法を比べた例では、4件中1件で誤差が **0.423 °C増加**しました。旧版は、全件の根拠IDを添えて「4件とも改善」と書くと受理しました。そこで、比較対象、数値、単位、方向、区間をひとまとまりの主張として保存し、検証した結果から結論文を生成するようにしました。
 
-![ARIの実行画面。4比較のうちE4だけが実用上の基準を超えて悪化している](docs/preview.png)
+人工的に入れた720件の誤りのうち、**同じ文章・引用欄を検査して検出できたのは旧版60件、改良版240件**です。構造化した表も照合できる条件では600件を検出しました。自由文だけの数値誤記と言い換え120件は全件見逃しました。[実験条件と内訳](docs/numeric.md)
 
-## まず手元で再現する
+**4役にすると判断も良くなるか。** 合成100問を3回ずつ二択で判定すると、単独回答から4役への変更で正答率はQwenで59.7%から52.0%、SmolLM2で56.7%から51.7%になりました。役割分担による精度向上は確認できませんでした。[誤判定と推論時間](docs/benchmark.md)
 
-Python 3.11以上で、リポジトリのルートから実行します。標準ライブラリだけで動きます。
+本人の説明では、研究組織の基本構想と要求仕様は主に本人が担当しました。今回、本人は誤った総括の再現と、課題を分けて反復し失敗も数える実験を要求しました。**コードの実装にはすべて生成AIを使用しました。** 詳細設計、作問、採点規則の具体化、実験、検査、文書作成にもAIを使用しています。
 
-```sh
-python -m ari run examples/sensors.json examples/sensors.csv -o runs/sensors
-python -m ari verify runs/sensors --data examples/sensors.csv
-```
+[![デモ画面。右下のE4は対照を変えると悪化し、全件改善の主張を拒否する](docs/replay.png)](demo/README.md)
 
-生成された `runs/sensors/report.html` をブラウザで開きます。`mixed` は改善と悪化が両方あるという計算結果、`limited` は探索的な記録として扱うという査読区分です。デモの文章は定型文で、モデル呼び出しは0回です。`verify` は入力から集計をやり直し、保存した証拠と照合します。
+## まず1件、確かめる
 
-## 役割ごとにモデルを選ぶ
+**ブラウザだけで見る**　リポジトリをダウンロードして展開し、`demo/index.html` を開きます。「総括案を読む」から比較対象を増やして、判定が変わる過程をたどれます。合成データを使った保存記録の再生で、その場でAIは起動しません。
 
-| 役割 | 担当 | 見える情報 |
-| --- | --- | --- |
-| `planner` | 仮説の予測、リスク、検証方法を提案 | 計画と前の研究からの引き継ぎ |
-| `methods` | 比較条件や不確実性を査読 | 計画、立案結果、証拠 |
-| `reproducibility` | 再現に必要な条件と出典を点検 | もう一人の査読者と同じ資料 |
-| `editor` | 反対の証拠も含めて総括し、次の問いを提出 | 上記の資料と両方の査読 |
-
-[設定例](examples/team.json)はローカルのOpenAI互換サーバーでQwenとLlamaを使う構成です。モデル名を手元の環境に合わせて変更できます。全役を1モデルに割り当てることも、OpenAI互換API、Anthropic、Gemini、Codex CLIを組み合わせることもできます。
+**手元で再計算する**　Python 3.11以上で、リポジトリのルートから実行します。標準ライブラリだけで動きます。
 
 ```sh
-python -m ari run examples/sensors.json examples/sensors.csv -o runs/live --team examples/team.json --allow-models
-```
-
-**モデルへの送信範囲を確認してください。** 数値CSVの個別行はローカルで処理します。計画、集計、外部推定値、資料の要約、前段の回答は役割に応じてモデルに渡ります。接続先によっては課金が発生します。[設定と注意点](docs/providers.md)を参照してください。
-
-## 分野を変えて試す
-
-同じ実行手順で、研究計画と入力ファイルを差し替えます。サンプルはすべて架空です。
-
-| 調査 | 入力と方法 | 結果 |
-| --- | --- | --- |
-| [センサー校正](examples/sensors.json) | [同じ対象を3手法で測定](examples/sensors.csv) | 比較先により結論が逆転 |
-| [材料強度](examples/materials.json) | [乾燥・高湿度での対応比較](examples/materials.csv) | 両条件で設定した改善幅を超過 |
-| [望遠鏡の追尾](examples/astronomy.json) | [外部解析の推定値と区間](examples/estimates.json) | 強風下で結論を保留 |
-| [都市の野鳥調査](examples/ecology.json) | [相反する観察記録](examples/observations.json) | 出典と立場を保持して記述 |
-
-```sh
-python -m ari run examples/materials.json examples/materials.csv -o runs/materials
-python -m ari run examples/astronomy.json examples/estimates.json -o runs/astronomy
-python -m ari run examples/ecology.json examples/observations.json -o runs/ecology
-python -m ari list runs
-```
-
-専門的な統計手法には、解析済みの推定値と区間を取り込む `estimates` を使えます。資料調査では、自分で選定した出典の要約を `synthesis` に渡します。分野ごとの実験設計、資料の収集、原典確認は研究者が担います。
-
-## 実装の見どころ
-
-- [研究の進行制御](ari/engine.py)は同じ資料を2人の査読者に並列で渡します。双方の回答を受け取るまで互いの指摘を見せません。
-- [計算と判定](ari/evidence.py)は数値の方向をそろえ、閾値と区間から判定します。モデルが文章で結果を書き換えても集計値は変わりません。
-- [保存と再開](ari/archive.py)は入力、設定、実装、工程ごとの応答をハッシュで照合します。中断した場合は同じコマンドで保存済みの工程を再利用します。
-- [統合テスト](tests/test_pipeline.py)では3種類のAPIをローカルで再現し、並列性、引用漏れ、片方の査読だけが失敗した場合の再開を検証します。
-
-```sh
-python -m ari series examples/sensors.json examples/sensors.csv examples/sensors-next.csv -o runs/series
-python -m ari list runs/series
+python -m ari run examples/sensors.json examples/sensors.csv -o runs/checked
+python -m ari verify runs/checked --data examples/sensors.csv
 python -m unittest discover -s tests -v
 ```
 
-[設計ノート](docs/design.md)に、2回目の結果、実モデルで確認した範囲、検証の限界をまとめました。出力は探索的な研究記録です。モデルの誤読や出典自体の誤りは人が検討してください。
+`runs/checked/report.html` に全比較が出ます。`mixed` は改善と悪化の両方を含む結果、`limited` は探索的な記録として扱うという査読区分です。この例の査読は定型文です。
 
-開発には生成AIを使用しました。公開版には独自の実装と合成例を収録しています。
+## どこまで自動化したか
+
+- **立案と査読**　計画、方法の査読、再現性の査読、総括の4役を、単一または複数のモデルに割り当てます。2人の査読者には相手の回答を見せません。[接続方法と送信範囲](docs/providers.md)
+- **次の研究の選択**　合成の対応比較では、不利な結果を引き継ぎ、比較の中心を入れ替える派生研究や追試の候補を選べます。[実行と再現](docs/reproduction.md)
+- **改善案の選別**　査読が一致したとき総括を省く案は、別の検証課題で誤った主張の受理が0件から5件に増えたため保留しました。[判断の記録](docs/self-improvement.md)
+
+資料収集、専門的な実験設計、科学的な解釈、改善案の本番採用は人の判断が必要です。名称の「Autonomous」が指すのは、入力・手法・予算を限定した範囲での実行です。
+
+[4分野の調査例](docs/research-case-studies.md) · [開発の背景](docs/origin.md) · [失敗例](docs/failures.md) · [限界](docs/limitations.md) · [レビューと修正](docs/review.md) · [今後の検証](docs/roadmap.md) · [変更履歴](CHANGELOG.md)

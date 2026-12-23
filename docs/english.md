@@ -1,61 +1,43 @@
 # ARI · Autonomous Research Institute
 
-[日本語](../README.md) · [Provider setup](providers.md) · [Test suite](../tests)
+[日本語](../README.md) · [Offline demo](../demo/README.md) · [Provider setup](providers.md) · [Experiment protocol](../bench/PREREGISTRATION.md) · [Results](benchmark.md)
 
-ARI is a Python toolkit for running a research protocol with one model or a team of models. It records the plan, computes or imports evidence locally, requests two separate reviews and links the final interpretation to the underlying comparisons.
+ARI is a Python toolkit for checking whether a research report agrees with its evidence. An analyst can trace a conclusion to each comparison, inspect dissenting reviews, and run a follow-up with the previous result on record.
 
-**Why keep every comparison?** In a synthetic calibration study, the adaptive correction beats the raw sensor in two batches. Against a simple offset in batch B, it increases absolute error by 0.423 °C on average. Dropping the last comparison would change the story. ARI requires the editor to cite every planned comparison before finalizing a report.
+**A report can cite every source and still get the conclusion wrong.** In a synthetic calibration example, a new method beats the raw sensor in both batches. Against a simple offset in batch B, absolute error increases by 0.423 °C. The original validator accepted a deliberately false statement that all four comparisons improved when it included all four IDs. ARI now builds the numerical conclusion from checked, structured claims and labels the model's prose as unverified.
 
-![A report showing three gains and one adverse result](preview.png)
+**Who did what.** The owner reports leading the original concept, requirements and research organization design. The owner asked for the regression to be reproduced, repeated comparisons on separate tasks and reporting of failures. Generative AI wrote all the code. AI also designed implementation details, wrote the tasks, specified scoring rules, ran the experiments and prepared the documentation. [Attribution](human-ai-collaboration.md)
 
-## Reproduce the example
+[![Offline replay of the adverse fourth comparison](replay.png)](../demo/README.md)
 
-Use Python 3.11 or newer from the repository root. The runtime uses only the standard library.
+## Try it locally
 
-```sh
-python -m ari run examples/sensors.json examples/sensors.csv -o runs/sensors
-python -m ari verify runs/sensors --data examples/sensors.csv
-```
+Open `demo/index.html` in the extracted repository. The Japanese demo replays five saved synthetic studies, including a deliberately misleading statement. It uses scripted reviews, requires no account or network connection and does no live inference.
 
-Open `runs/sensors/report.html`. The finding is `mixed` because some effects clear the positive margin and another clears the negative margin. The separate review decision is `limited`. Offline mode uses scripted prose and makes zero model calls.
-
-| Mode | Plan | Input | What ARI does |
-| --- | --- | --- | --- |
-| Paired measurements | [Sensors](../examples/sensors.json) | [CSV](../examples/sensors.csv) | Checks paired mean gains against column totals, then bootstraps pairs within each batch |
-| Higher is better | [Materials](../examples/materials.json) | [CSV](../examples/materials.csv) | Reverses the sign convention to keep positive gains favorable |
-| External estimates | [Telescope](../examples/astronomy.json) | [JSON](../examples/estimates.json) | Checks coverage and applies thresholds to reported intervals. Upstream estimates remain unverified |
-| Source synthesis | [Urban ecology](../examples/ecology.json) | [JSON](../examples/observations.json) | Preserves attributed, conflicting observations without voting or pooling |
-
-All examples are synthetic. The paired analysis assumes independent units within a stratum. Its exploratory 95% percentile intervals use 2,000 resamples with seed 0 and no multiplicity adjustment. Supply domain-specific estimates when this design is inappropriate.
-
-## Run with models
-
-Edit [the example team](../examples/team.json) to match your model server. Assign all four roles to one provider or mix providers. See [configuration and data handling](providers.md) before enabling calls.
+To recompute the example, use Python 3.11+ from the repository root. The runtime and offline checks use the standard library.
 
 ```sh
-python -m ari run examples/sensors.json examples/sensors.csv -o runs/live --team examples/team.json --allow-models
-```
-
-- The planner receives the study and any handoff before analysis. For a single live run, omit `hypothesis`, `rival` and `falsifier` together to ask the planner to propose them.
-- Methods and reproducibility reviewers receive the same evidence in separate concurrent requests. The more restrictive decision wins. A negative result alone does not invalidate a study.
-- The editor receives both critiques and must return a complete set of valid evidence IDs. Citation validation checks the ID list. Human readers still need to assess the text.
-- Paired CSV rows remain local. Plans, aggregate results, submitted source summaries, imported estimates, previous answers and follow-up context can reach the selected providers. Review sensitive material and permissions before use.
-
-## Repeat, inspect and test
-
-```sh
-python -m ari series examples/sensors.json examples/sensors.csv examples/sensors-next.csv -o runs/series
-python -m ari status runs/series/round-002
-python -m ari list runs/series --search calibration
+python -m ari run examples/sensors.json examples/sensors.csv -o runs/checked
+python -m ari verify runs/checked --data examples/sensors.csv
 python -m unittest discover -s tests -v
+python -m bench.analysis
 ```
 
-`series` fixes a study and its input sequence before the first call. A follow-up inherits the previous result fingerprint, limitations and next question. An `invalid` decision halts the series. Use `run --parent PATH` for a revised study in a fresh directory.
+Open `runs/checked/report.html`. The finding is `mixed` because one comparison crosses the adverse threshold while others improve. The review decision is `limited`, indicating exploratory use. The last command checks the saved model decisions and reconstructs the aggregates without loading models.
 
-Pause with `--until plan`, `--until evidence` or `--until reviews`. Resume with the same settings and output directory, omitting `--until`. Saved responses are checked and reused. A call lost before its response was saved may be billed again on retry.
+## What changed in the experiments
 
-`verify` checks file fingerprints and rebuilds the record and report using the original implementation. `--data` also reruns the local analysis. These hashes detect accidental changes. Anyone able to rewrite the entire archive could recompute them. A successful replay alone cannot establish independent replication.
+- **Injected errors.** Among 720 incorrect submissions, the original editor check caught 60 and the current one caught 240 on the same text and citation fields. With an additional machine-readable submission table, the combined check caught 600. Both prose-only error families escaped detection in all 120 cases. All 720 controls passed. This grid measures consistency on designed faults. [Breakdown](numeric.md)
+- **Model decisions.** Across 100 synthetic English questions and three seeds, using four roles lowered accuracy relative to a single direct answer in both small local models. Qwen2.5 went from 59.7% to 52.0% and SmolLM2 from 56.7% to 51.7%. Neither paired comparison reached 5% significance after Holm correction. These were constrained binary decisions by one model per condition. They do not measure end-to-end scientific merit.
+- **Complete studies.** On four public examples and three seeds, the original and enhanced CLIs each completed and verified 10 of 12 attempts with Qwen. In a separate integration check, routing reproducibility to SmolLM2 and other roles to Qwen completed 3 of 4 studies. Failures are included in the [traces](../bench/raw).
+- **Workflow selection.** Skipping the editor when reviewers agreed saved 25 of 144 calls on validation, but false acceptances rose from zero to five. The original policy rejected every valid claim in that partition as well. The candidate stayed on hold. [Decision record](../bench/results/selection.json)
 
-A local smoke test combined Qwen2.5 Instruct 1.5B with 0.5B for the reproducibility review, using structured decoding. All roles completed and the numeric replay matched. A reviewer still misinterpreted a loss. Treat the report as exploratory and inspect the evidence directly.
+![Paired changes in accuracy on the 100-question test](comparison.svg)
 
-Generative AI assisted development. The public examples and accompanying reports use invented measurements and summaries.
+## Scope
+
+ARI supports paired measurements, imported estimates with intervals and the synthesis of supplied source summaries. Two reviewers receive separate requests. Their errors may still be correlated. Model calls require an explicit team configuration and opt-in. Even aggregates or source summaries can disclose sensitive information. Check [what is sent and when charges can apply](providers.md).
+
+`series` keeps the study fixed. For synthetic paired studies, `explore` chooses bounded follow-ups from the preceding evidence. The operator supplies the inputs, allowed methods and budget. Scientific interpretation and deployment decisions remain human responsibilities. ARI grew out of a private horse-racing analysis system. Its operating figures are excluded from ARI's results.
+
+[Architecture](architecture.md) · [Reproduction](reproduction.md) · [Limitations](limitations.md) · [Changes](../CHANGELOG.md)
