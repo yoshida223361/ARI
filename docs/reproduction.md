@@ -55,7 +55,7 @@ python -m bench.numeric --baseline ../ari-baseline --check
 
 ## 任意の再推論
 
-モデルを再度実行する場合のみ、Node.js、[node-llama-cpp](https://www.npmjs.com/package/node-llama-cpp)、Vulkan対応環境と重みを別の作業ディレクトリに用意します。実験時の構成はNode.js 24、node-llama-cpp 3.22.5、4スレッドです。モデルは [Qwen](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) と [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF) から各 Q4_K_M を取得し、[実行記録](../bench/raw)の設定ファイルのSHA-256を確認します。重みとランタイムの再配布は行いません。
+モデルを再度実行する場合のみ、Node.js、[node-llama-cpp](https://node-llama-cpp.withcat.ai)、Vulkan対応環境と重みを別の作業ディレクトリに用意します。実験時の構成はNode.js 24、node-llama-cpp 3.22.5、4スレッドです。モデルは [Qwen](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) と [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF) から各 Q4_K_M を取得し、[実行記録](../bench/raw)の設定ファイルのSHA-256を確認します。重みとランタイムの再配布は行いません。
 
 下はWindows x64のPowerShell例です。`../ari-local` の直下に重みを置き、ドライバーは同じフォルダーにコピーします。再推論先は公開候補の記録から分けます。CPUを使う場合は `bench.runner` に `--backend cpu` を追加して保存先も変更してください。
 

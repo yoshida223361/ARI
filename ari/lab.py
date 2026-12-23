@@ -200,10 +200,10 @@ def explore(
         "revision": engine._revision(),
         "scheduler": digest(Path(__file__).read_text(encoding="utf8").encode()),
     }
-    seen = set()
-    adverse = set()
+    seen: set[tuple[str, str]] = set()
+    adverse: set[str] = set()
     latest = None
-    records = []
+    records: list[dict] = []
     remaining = max_calls
     stop = "round_limit"
     with archive.writer(root / "schedule"):
@@ -291,9 +291,9 @@ def verify_loop(root: Path, inputs: list[Path]) -> list[dict]:
         or schedule["sources"] != [digest(p.read_bytes()) for p in inputs]
     ):
         raise ValueError("Different scheduler, implementation or ordered input")
-    records = []
-    seen = set()
-    adverse = set()
+    records: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    adverse: set[str] = set()
     for i, path in enumerate(inputs):
         folder = root / f"round-{i + 1:03d}"
         meta = root / f"round-{i + 1:03d}-plan"
