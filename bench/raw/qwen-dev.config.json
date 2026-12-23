@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "data": "6ded17444157bd018edd0639d5f89a177fb7dd76cec9c6dfc665c78b7a95c204",
+  "arms": [
+    "C",
+    "consensus",
+    "tiebreak"
+  ],
+  "backend": "vulkan",
+  "seeds": [
+    41,
+    83,
+    127
+  ],
+  "temperature": 0.4,
+  "driver": "1d62458b8f1d905d0219dc1fb3bd532bc8f5792755b7ea00e84a82609079edb7",
+  "runner": "d00f0c5a317dedd258e4cd56f55b52e021b61dda37bfeb45f2c679e3959748a6",
+  "policy": "a4fd6d1899f9b9421c34d775780592afa4fabe3273e3608c85d7f6bc36345627"
+}

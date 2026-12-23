@@ -8,6 +8,7 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .end_to_end import report
 from .numeric import summarize
 from .operations import evaluate
 from .runner import rows, sha, trial
@@ -314,13 +315,16 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true", help="create a missing summary")
     args = parser.parse_args()
     verify_related(args.base)
-    output = args.base / "results/summary.json"
-    result = compute(args.base)
-    text = json.dumps(result, indent=2, sort_keys=True) + "\n"
-    if args.write and not output.exists():
-        output.write_text(text, encoding="utf8", newline="\n")
-    if output.read_text(encoding="utf8") != text:
-        raise ValueError("Summary changed")
+    for name, result in (
+        ("summary", compute(args.base)),
+        ("live", report(args.base, describe)),
+    ):
+        output = args.base / f"results/{name}.json"
+        text = json.dumps(result, indent=2, sort_keys=True) + "\n"
+        if args.write and not output.exists():
+            output.write_text(text, encoding="utf8", newline="\n")
+        if output.read_text(encoding="utf8") != text:
+            raise ValueError(f"{name} changed")
     print(
         "Verified experiment grids, scoring, policy selection and operational replay."
     )

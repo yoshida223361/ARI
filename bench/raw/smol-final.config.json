@@ -1,0 +1,21 @@
+{
+  "model": "smollm2-1.7b-instruct-q4_k_m",
+  "weights": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "data": "78a0d32c1eca571a4fb81ce6a4984bffe4e59856b6a5a162730ca56a4511b03e",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "A4"
+  ],
+  "backend": "vulkan",
+  "seeds": [
+    41,
+    83,
+    127
+  ],
+  "temperature": 0.4,
+  "driver": "1d62458b8f1d905d0219dc1fb3bd532bc8f5792755b7ea00e84a82609079edb7",
+  "runner": "d00f0c5a317dedd258e4cd56f55b52e021b61dda37bfeb45f2c679e3959748a6",
+  "policy": "a4fd6d1899f9b9421c34d775780592afa4fabe3273e3608c85d7f6bc36345627"
+}

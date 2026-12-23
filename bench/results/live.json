@@ -1,0 +1,66 @@
+{
+  "D": {
+    "attempts": 12,
+    "calls": 46,
+    "capped": 2,
+    "completed": 10,
+    "cpu_ms": 29218,
+    "decisions": {
+      "invalid": 2,
+      "rework": 8
+    },
+    "deterministic_conclusions": 0,
+    "elapsed_ms": {
+      "max": 7891.02,
+      "mean": 4077.81,
+      "median": 3641.055,
+      "p95": 7891.02
+    },
+    "failures": {
+      "ari: methods: Expected a UTF-8 JSON object with unique keys and finite numbers": 2
+    },
+    "input_tokens": 28123,
+    "output_tokens": 5563,
+    "replayed": 10
+  },
+  "E": {
+    "attempts": 12,
+    "calls": 46,
+    "capped": 2,
+    "completed": 10,
+    "cpu_ms": 26799,
+    "decisions": {
+      "invalid": 2,
+      "rework": 8
+    },
+    "deterministic_conclusions": 10,
+    "elapsed_ms": {
+      "max": 5026.56,
+      "mean": 3905.057,
+      "median": 3788.22,
+      "p95": 5026.56
+    },
+    "failures": {
+      "ari: methods: Expected a UTF-8 JSON object with unique keys and finite numbers": 2
+    },
+    "input_tokens": 28123,
+    "output_tokens": 5563,
+    "replayed": 10
+  },
+  "complete_pairs": 10,
+  "mixed": {
+    "attempts": 4,
+    "by_provider": {
+      "qwen": 11,
+      "smol": 4
+    },
+    "calls": 15,
+    "capped": 1,
+    "completed": 3,
+    "cpu_ms": 21767,
+    "input_tokens": 9116,
+    "output_tokens": 1908,
+    "replayed": 3
+  },
+  "same_evidence": 10
+}
