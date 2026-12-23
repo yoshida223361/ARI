@@ -1,0 +1,17 @@
+{
+  "title": "Tensile strength under two humidity conditions",
+  "question": "Does a coating increase tensile strength by more than 2 MPa for matched coupons cut from the same sheet under both conditions?",
+  "hypothesis": "The coating improves strength beyond 2 MPa in dry and humid tests.",
+  "rival": "The coating loses its advantage as humidity increases.",
+  "falsifier": "A decisive loss in either environment contradicts the proposed general benefit.",
+  "synthetic": true,
+  "design": {
+    "kind": "paired",
+    "candidate": "coated",
+    "baselines": ["untreated"],
+    "strata": ["dry", "humid"],
+    "direction": "higher",
+    "threshold": 2.0,
+    "unit": "MPa"
+  }
+}

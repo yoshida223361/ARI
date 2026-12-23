@@ -1,0 +1,17 @@
+[
+  {
+    "id": "park",
+    "summary": "In a fictional open park, both a stationary observer and a walking observer listed nine bird species in twenty minutes at dawn. Only one morning was sampled.",
+    "stance": "supports"
+  },
+  {
+    "id": "courtyard",
+    "summary": "In a fictional courtyard, the count at a fixed point covered four species. A walking observer recorded seven over the same interval, including three behind a wall.",
+    "stance": "opposes"
+  },
+  {
+    "id": "greenway",
+    "summary": "At a fictional greenway, the stationary count started at dawn and the walk started after a rain shower. Observer time and weather differed between the surveys.",
+    "stance": "uncertain"
+  }
+]

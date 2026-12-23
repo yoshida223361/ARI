@@ -1,0 +1,17 @@
+{
+  "title": "Does adaptive calibration work in both batches?",
+  "question": "Can adaptive calibration reduce absolute temperature error by more than 0.2 °C against both controls in each batch?",
+  "hypothesis": "The adaptive correction clears the practical margin in every comparison.",
+  "rival": "A constant offset is sufficient in at least one batch.",
+  "falsifier": "An interval entirely below −0.2 °C in any planned cell contradicts the universal claim.",
+  "synthetic": true,
+  "design": {
+    "kind": "paired",
+    "candidate": "adaptive",
+    "baselines": ["raw", "offset"],
+    "strata": ["batch_a", "batch_b"],
+    "direction": "lower",
+    "threshold": 0.2,
+    "unit": "°C"
+  }
+}

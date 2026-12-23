@@ -1,0 +1,12 @@
+{
+  "title": "Bird surveys in urban habitats",
+  "question": "Do fixed-point counts capture as many bird species as walking surveys across urban habitats?",
+  "hypothesis": "Equal observation time yields similar species counts across the two methods.",
+  "rival": "Obstructions reduce the coverage of fixed points.",
+  "falsifier": "A lower count at a fixed point under matched conditions would challenge the claim.",
+  "synthetic": true,
+  "design": {
+    "kind": "synthesis",
+    "sources": ["park", "courtyard", "greenway"]
+  }
+}

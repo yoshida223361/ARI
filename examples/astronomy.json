@@ -1,0 +1,18 @@
+{
+  "title": "Does predictive tracking reduce telescope pointing error?",
+  "question": "Does predictive tracking reduce mean pointing error by more than 0.08 arcsec in both calm and windy conditions?",
+  "hypothesis": "Predictive tracking clears the practical margin under each wind condition.",
+  "rival": "Irregular wind gusts limit the gain under windy conditions.",
+  "falsifier": "An interval entirely below −0.08 arcsec in either condition contradicts a gain in both.",
+  "synthetic": true,
+  "design": {
+    "kind": "estimates",
+    "candidate": "predictive",
+    "baselines": ["fixed"],
+    "strata": ["calm", "windy"],
+    "threshold": 0.08,
+    "unit": "arcsec",
+    "method": "Illustrative unpaired difference in mean pointing error (fixed minus predictive) with two-sided 90% Welch intervals. Each n counts independent exposures across both groups. The example values were invented.",
+    "provenance": "synthetic-guiding-v1"
+  }
+}
