@@ -1,0 +1,252 @@
+:root {
+  --ink: #152f39;
+  --muted: #526873;
+  --line: #d1dedf;
+  --paper: #fff;
+  --green: #006d58;
+  --mint: #e6f5ee;
+  --rust: #a83b17;
+  --sand: #fff0e7;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink);
+  background: #f3f6f5;
+  font-size: 16px;
+  line-height: 1.7;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, h4, p, blockquote, dl, dd, ul, ol {margin: 0}
+body {overflow-wrap: anywhere}
+h1, h2, h3 {line-height: 1.45; text-wrap: balance}
+h1 {font-size: clamp(1.68rem, 3vw, 2.55rem); letter-spacing: -.045em}
+h2 {font-size: clamp(1.24rem, 2vw, 1.52rem); letter-spacing: -.03em}
+h3 {font-size: 1.12rem}
+h4, dt {font-size: .86rem; margin: 1rem 0 .25rem; color: var(--green)}
+dt {font-weight: 700}
+a {color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .28em}
+button, select {font: inherit; color: inherit; cursor: pointer; touch-action: manipulation}
+button {border: none; background: transparent; padding: 0}
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 3px solid #dc7919; outline-offset: 3px; position: relative; z-index: 2;
+}
+[tabindex="-1"]:focus {outline: none}
+section, aside, h1 {scroll-margin-top: 1.2rem}
+.sr, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip:focus {display: inline-block; padding: .6rem}
+.wrap {width: min(1160px, 92%); margin: 0 auto}
+header, aside {background: var(--ink); color: white}
+.masthead, .brand, nav, footer, .toolbar, .toolbar label, .section-title, .key, .key span,
+.pair, .actions, .eyebrow, .choices, .trace-flow {display: flex; align-items: center}
+.masthead {padding-block: .8rem; gap: 1.2rem}
+.brand {gap: .6rem; font: bold 1.8rem Georgia, serif; letter-spacing: .015em}
+header a {color: white; text-decoration: none}
+nav {margin-left: auto; gap: clamp(1rem, 3.6vw, 2.65rem)}
+nav a {font-size: .9rem; padding-block: .45rem; font-weight: 600}
+nav a:hover {color: #a4edd5; text-decoration: underline}
+.brand-note {padding-left: 1.2rem; border-left: 1px solid #61797f; color: #cef2e6; font-size: .92rem}
+.toolbar, .section-title, .eyebrow, footer {justify-content: space-between; gap: 1rem}
+.toolbar {padding-top: 1.6rem; flex-wrap: wrap}
+.toolbar label {font-weight: 700; gap: .9rem; font-size: .89rem}
+select {background: white; border: 1px solid #9bafaf; border-radius: .42rem; padding: .57rem .65rem; max-width: 100%}
+.source, .type, .caption, .footnote, .key, footer {color: var(--muted)}
+.source, .type, .footnote, footer {font-size: .83rem}
+.source::before {content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5rem; background: var(--green); border-radius: 50%}
+.intro {padding: 1.9rem 0 1.55rem}
+.intro p {margin-top: .55rem; color: #3d5964; font-size: 1.03rem}
+.workspace {display: grid; grid-template-columns: minmax(0, 1.96fr) minmax(20rem,1fr); gap: 1.25rem}
+@media (min-width: 877px) {
+  .plot {grid-row: 1; grid-column: 1}
+  aside {grid-row: 1; grid-column: 2}
+}
+.intro h1 span {display: inline-block}
+.panel, aside, .verdict {border-radius: .9rem; padding: clamp(1.2rem, 2.1vw, 1.85rem)}
+.panel {background: white; border: 1px solid var(--line)}
+.panel, aside, .workspace > *, .workflow > * {min-width: 0}
+.type {font-weight: 600}
+.caption {font-size: .93rem; margin: .38rem 0}
+.key {font-size: .82rem; margin: 1.2rem 0 .8rem; gap: .42rem 1.6rem; flex-wrap: wrap}
+.key span {gap: .64rem}
+.whisker {width: 2rem; height: 2px; background: var(--green); position: relative}
+.whisker::after, .dot {height: .72rem; width: .72rem; position: absolute; top: 50%; transform: translate(-50%,-50%); border-radius: 50%}
+.whisker::after {content: ""; background: var(--green); left: 50%}
+.margin {height: 1rem; border-left: 2px dashed var(--rust)}
+.forest {border-top: 1px solid var(--line)}
+.effect, .axis {
+  width: 100%; display: grid; grid-template-columns: 7.2rem minmax(5rem,1fr) 9rem 3rem;
+  gap: .9rem; align-items: center; text-align: left; font-variant-numeric: tabular-nums;
+}
+.effect {border-bottom: 1px solid var(--line); min-height: 4.2rem; --tone: var(--green)}
+.effect.against {--tone: var(--rust)}
+.effect.inconclusive {--tone: #435974}
+.effect:hover, .effect[aria-pressed="true"] {background: #f1f6f8}
+.effect[aria-pressed="true"] {box-shadow: inset 3px 0 var(--tone)}
+.pair {gap: .55rem; font-size: .93rem; line-height: 1.35; font-weight: 700; padding-left: .55rem}
+.id {font: 700 .84rem var(--mono); color: var(--green)}
+small {display: block; font-weight: 400; font-size: .8rem; color: var(--muted)}
+.pair small, .number small {margin-top: .2rem}
+.rail {
+  align-self: stretch; position: relative; min-height: 2rem;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .55px), #819694 calc(50% - .55px), #819694 calc(50% + .55px), transparent calc(50% + .55px)),
+    linear-gradient(90deg, var(--sand) var(--neg), transparent var(--neg), transparent var(--pos), var(--mint) var(--pos));
+}
+.rail::before, .rail::after {position: absolute; content: ""; inset: 0 auto 0 var(--neg); border-left: 1.5px dashed var(--rust)}
+.rail::after {left: var(--pos)}
+.range, .dot {display: block; z-index: 1; background: var(--tone)}
+.range {position: absolute; top: calc(50% - 1px); height: 2.5px}
+.range::before, .range::after {content: ""; position: absolute; top: -4px; height: 11px; width: 2px; background: var(--tone)}
+.range::after {right: 0}
+.dot {box-shadow: 0 0 0 1.5px white}
+.number {text-align: right; font: 700 1rem var(--mono); color: var(--tone)}
+.number small {font-size: .76rem}
+.badge {display: inline-block; text-align: center; padding: .18rem .45rem; border-radius: .3rem; font-weight: 700; font-size: .79rem; background: #e8edf4; color: #354968}
+.supported.badge, .supports.badge {background: #d9f3e6; color: #005643}
+.against.badge, .opposes.badge {background: #ffe1d0; color: #8d2f0b}
+.axis span {grid-column: 2; grid-row: 1; padding: .36rem 4%; color: var(--muted); font: .79rem var(--mono)}
+.axis span:nth-child(2) {text-align: center}
+.axis span:last-child {text-align: right}
+.hint {margin: .45rem 0; padding: .6rem .75rem; border: 1px dashed #9fadb2; border-radius: .38rem; color: #3b515c; font-size: .89rem}
+.footnote {margin-top: .85rem}
+.text-link {font-weight: 700; font-size: .91rem; display: inline-block; margin-top: .9rem}
+.cards {display: grid; gap: .6rem; margin-top: .9rem}
+.source-card {border: 1px solid var(--line); padding: .7rem 1rem; text-align: left; border-radius: .45rem; font-size: .93rem}
+.source-card[aria-pressed="true"] {border-color: var(--green); background: #ecfaf3}
+.source-card > span {display: block}
+.source-card > span:first-child {font-weight: 700; margin-bottom: .25rem}
+.source-card .badge {float: right}
+.source-card .id, .section h3 .id {margin-right: .65rem}
+
+aside {display: flex; flex-direction: column; background: #15383e}
+.eyebrow {color: #a7e5d1; font-size: .84rem; font-weight: 700; letter-spacing: .04em}
+.eyebrow span {font-family: var(--mono)}
+.progress {display: flex; gap: .38rem; margin-top: .9rem}
+.progress i {height: 4px; flex: 1; background: #547175; border-radius: 4px}
+.progress .active {background: #9ce7ca}
+aside h2 {font-size: clamp(1.27rem, 2vw, 1.54rem); margin: 1.55rem 0 .8rem}
+aside p {line-height: 1.85; margin-bottom: .82rem}
+aside strong {color: #ffcaab; font-size: 1.05em}
+aside .note {color: #c4dadb; font-size: .887rem}
+blockquote {padding: .7rem 1rem; border-left: 3px solid #99d6c4; margin: .4rem 0 .9rem; font: 1.17rem/1.5 Georgia,serif}
+aside blockquote {background: #26484c}
+.actions, aside > .primary {margin-top: auto; gap: .6rem}
+.primary, .secondary, #back {display: block; border-radius: .5rem; padding: .78rem 1rem; font-weight: 700; text-align: center; text-decoration: none; font-size: .95rem}
+.primary {flex: 1 0 auto; background: #a6ebd2; color: #103e38}
+aside > .primary {flex: none}
+.primary:hover {background: #c2fbe6}
+#back {border: 1px solid #8baaa9; color: #fff}
+#back:hover {background: #284b52}
+.secondary {color: white; background: #005c53; margin-top: 1rem}
+.secondary:hover {background: #114448}
+.compare {margin-bottom: .55rem}
+.compare > div {display: grid; gap: .75rem; grid-template-columns: 3.3rem 1fr; padding: .64rem 0; border-top: 1px solid #55767a; font-size: .96rem}
+.compare b {color: #a7e5d1}
+.section {margin: 2.25rem 0}
+.section > h2 {margin-bottom: .75rem}
+.section-title {flex-wrap: wrap}
+.section h3 {display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .55rem}
+#trace h3 {margin: 1rem 0; font-size: 1rem}
+#trace h3 .id {margin-right: 0}
+.choices {gap: .35rem}
+.choices button {min-width: 2.65rem; padding: .5rem; font: 700 .92rem var(--mono); border: 1px solid var(--line); border-radius: .35rem}
+.choices button:hover {border-color: #468e81}
+.choices button[aria-pressed="true"] {background: var(--ink); color: white}
+.trace-flow {gap: 1rem; text-align: center; padding: .95rem; background: #f1f6f5; border-radius: .55rem; margin-bottom: 1.1rem}
+.trace-flow > div {flex: 1 1 auto}
+.trace-flow span, .result, #match {color: var(--green)}
+.trace-flow b {display: block; margin-top: .2rem; font-size: 1.07rem}
+details {font-size: .93rem}
+summary {cursor: pointer; color: #005b50; padding: .69rem 0; font-weight: 700}
+summary:hover {text-decoration: underline; text-underline-offset: .28rem}
+.inside {border-top: 1px solid var(--line)}
+.inside[open] {padding-bottom: 1rem}
+.table-scroll {overflow-x: auto}
+table {border-collapse: collapse; width: 100%; max-width: 43rem; text-align: right; font-size: .9rem; font-variant-numeric: tabular-nums}
+caption {text-align: left; margin-bottom: .5rem}
+td, th {padding: .35rem .65rem; border-bottom: 1px solid var(--line)}
+tfoot {background: var(--mint); font-weight: 700}
+pre {font: .85rem/1.65 var(--mono); background: #f2f5f5; border: 1px solid var(--line); padding: 1rem; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere}
+.workflow {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0}
+.workflow article {display: flex; flex-direction: column}
+.workflow dl {padding-bottom: 1rem}
+.workflow .inside {margin-top: auto}
+.verdict {background: var(--mint); border: 1px solid #bfdece}
+.verdict .eyebrow {color: var(--green)}
+.verdict h3, .verdict p {margin-top: .5rem}
+.verdict details {margin-top: .8rem; border-color: #bed7cd}
+.provenance {margin-top: .4rem}
+.provenance dd {font: .86rem/1.5 var(--mono)}
+.score-list {list-style: none; padding: 0; margin: .8rem 0}
+.score-list li {display: grid; grid-template-columns: minmax(10rem,1fr) 2fr 4.5rem 6rem; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding: .75rem 0}
+.meter {height: .75rem; border-radius: .2rem; background: #dae4e4}
+.meter i {display: block; height: 100%; background: var(--green); border-radius: inherit}
+.score-list b, .score-list small {text-align: right; font-family: var(--mono)}
+.history {padding: 0; list-style: none; margin: 1rem 0}
+.history li {position: relative; border-left: 1px solid #b9d5cf; padding: .2rem 0 1rem 1.5rem; margin-left: .4rem}
+.history li::before {content: ""; position: absolute; top: .65rem; left: -.33rem; background: var(--green); width: .62rem; height: .62rem; border-radius: 50%}
+.history li:last-child {padding-bottom: 0}
+.history b {color: var(--green)}
+footer {padding: 1.3rem 0 2.2rem; border-top: 1px solid #c0d2d0}
+
+@media (max-width: 1050px) {
+  .workspace {grid-template-columns: minmax(0, 1fr) 19rem; gap: .8rem}
+  .effect, .axis {grid-template-columns: 6.65rem minmax(4rem,1fr) 8.6rem 2.8rem; gap: .45rem}
+  .pair {font-size: .85rem}
+}
+@media (max-width: 876px) {
+  .workspace, .workflow {grid-template-columns: 1fr}
+  .toolbar {gap: .72rem}
+  .trace-flow {gap: .6rem}
+  .trace-flow b {font-size: .94rem}
+  .masthead {gap: .75rem; flex-wrap: wrap}
+  .brand-note {padding-left: .75rem}
+  .progress {margin: .5rem 0 0}
+  aside h2 {margin-top: .92rem}
+}
+@media (max-width: 650px) {
+  .masthead {padding: .66rem 0; row-gap: .38rem}
+  .brand {font-size: 1.5rem}
+  .brand svg {width: 28px; height: 28px}
+  nav {width: 100%; justify-content: space-between; margin: 0}
+  nav a {font-size: .82rem; padding-block: .24rem}
+  .toolbar {padding-top: 1rem}
+  .toolbar label {width: 100%; justify-content: space-between; gap: .45rem}
+  select {min-width: 0; font-size: .9rem}
+  .source {font-size: .73rem}
+  .intro {padding: 1rem 0}
+  .intro p, .caption {font-size: .89rem}
+  .panel, aside, .verdict {padding: .93rem; border-radius: .7rem}
+  .effect {grid-template-columns: minmax(6.8rem,1fr) auto auto; gap: .3rem; padding: .46rem 0; min-height: 0}
+  .rail {grid-row: 2; grid-column: 1/-1; margin-left: .4rem; min-height: 1.7rem}
+  .pair {padding-left: .4rem; gap: .45rem}
+  .number small {font-size: .68rem}
+  .badge {font-size: .73rem; padding: .15rem .27rem}
+  .axis {display: flex; justify-content: space-between; margin-left: .4rem}
+  .axis span {padding: .2rem 4%; font-size: .72rem}
+  .key {margin: .8rem 0 .58rem; font-size: .73rem; gap: .25rem 1rem}
+  .key span {gap: .4rem}
+  .section-title {gap: .55rem}
+  .type {font-size: .72rem}
+  .hint, .footnote, footer {font-size: .79rem}
+  .trace-flow {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem .65rem}
+  .trace-flow span {display: none}
+  .section {margin: 1.4rem 0}
+  .workflow p,.workflow dl,.verdict p {font-size: .9rem}
+  .score-list li {grid-template-columns: minmax(0,1fr) auto auto; gap: .4rem .65rem; font-size: .85rem}
+  .meter {grid-row: 2; grid-column: 1/-1}
+  .score-list small {font-size: .73rem}
+  td,th {padding: .3rem .4rem}
+  footer {flex-wrap: wrap}
+}
+@media (max-width: 380px) {
+  .effect {grid-template-columns: 1fr auto}
+  .effect .number {grid-row: 3; grid-column: 1/-1; text-align: center}
+  .number small {display: inline; margin-left: .65rem}
+  .primary {flex: 1}
+  .intro h1 {font-size: 1.45rem}
+  .trace-flow {grid-template-columns: 1fr}
+  .toolbar label {flex-wrap: wrap}
+  nav {gap: .55rem}
+}

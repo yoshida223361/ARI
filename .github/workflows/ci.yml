@@ -37,3 +37,5 @@ jobs:
           python -m ari verify runs/series/round-001 --data examples/sensors.csv
           python -m ari verify runs/series/round-002 --data examples/sensors-next.csv
           python -m ari list runs/series
+      - name: Verify offline study replay
+        run: python -m demo.prepare --check
